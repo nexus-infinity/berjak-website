@@ -89,11 +89,16 @@ for (const relativePath of config.support_files) {
 }
 
 await copyEntry(config.public_next_config);
+const publicLayoutSource = path.join(repoRoot, config.public_layout);
+if (!(await exists(publicLayoutSource))) {
+  throw new Error(`Public build layout is missing: ${config.public_layout}`);
+}
 await rm(path.join(buildRoot, "config"), { recursive: true, force: true });
 await mkdir(path.join(buildRoot, "node_modules"), { recursive: true });
 await rm(path.join(buildRoot, "node_modules"), { recursive: true, force: true });
 await symlink(path.join(repoRoot, "node_modules"), path.join(buildRoot, "node_modules"), "junction");
 await rm(path.join(buildRoot, "config"), { recursive: true, force: true });
+await cp(publicLayoutSource, path.join(buildRoot, "app", "layout.tsx"));
 await cp(
   path.join(repoRoot, "config", "next.config.public.mjs"),
   path.join(buildRoot, "next.config.mjs")

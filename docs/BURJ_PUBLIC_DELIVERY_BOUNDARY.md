@@ -46,6 +46,12 @@ output: export
 images.unoptimized: true
 ```
 
+The public packaging workspace uses `config/layout.public.tsx` rather than
+fetching Google Fonts at build time. It keeps the public metadata and the
+system-font fallback contract while making the artifact independent of a
+third-party font response. The canonical application layout remains separate
+and is not rewritten by this build.
+
 The public artifact is `out/`. `scripts/verify-public-artifact.mjs` checks its
 top-level shape, expected title, and forbidden route/data terms before the
 workflow publishes it.

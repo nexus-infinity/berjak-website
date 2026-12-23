@@ -26,6 +26,7 @@
     "tsconfig.json"
   ],
   "public_next_config": "config/next.config.public.mjs",
+  "public_layout": "config/layout.public.tsx",
   "forbidden_source_roots": [
     "pages",
     "src/pages",
