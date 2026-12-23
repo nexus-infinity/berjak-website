@@ -1,0 +1,56 @@
+{
+  "project_id": "burj-public",
+  "phenotype": "public-door",
+  "manifestation_role": "S7 public manifestation face",
+  "source_of_truth": "github",
+  "build_mode": "static-artifact-only",
+  "cutover_enabled": false,
+  "allowed_source_roots": [
+    "app",
+    "components/approach-section.tsx",
+    "components/burj-monolith.tsx",
+    "components/contact-section.tsx",
+    "components/evidence-section.tsx",
+    "components/footer.tsx",
+    "components/geometric-nav.tsx",
+    "components/header.tsx",
+    "components/heritage-section.tsx",
+    "components/hero-section.tsx",
+    "lib/utils.ts",
+    "public"
+  ],
+  "support_files": [
+    "package.json",
+    "postcss.config.js",
+    "tailwind.config.js",
+    "tsconfig.json"
+  ],
+  "public_next_config": "config/next.config.public.mjs",
+  "public_layout": "config/layout.public.tsx",
+  "forbidden_source_roots": [
+    "pages",
+    "src/pages",
+    "original-content",
+    "prisma",
+    "lib/prisma.js",
+    "FRE_MODULE_INTEGRATION.md",
+    "FRE_SYSTEM_ARCHITECTURE.md"
+  ],
+  "allowed_artifact_entries": [
+    "404.html",
+    "_next",
+    "burj-public-manifest.json",
+    "index.html",
+    "index.txt"
+  ],
+  "forbidden_artifact_terms": [
+    "/api/v1/",
+    "/api/sovereignty/",
+    "/crm/dashboard",
+    "/sovereignty/",
+    "pages/api",
+    "prisma",
+    "wp963",
+    "wp1"
+  ]
+}

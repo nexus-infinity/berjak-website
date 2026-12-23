@@ -10,6 +10,8 @@
     "postinstall": "prisma generate",
     "dev": "next dev",
     "build": "next build",
+    "build:public": "node scripts/build-public.mjs",
+    "verify:public": "node scripts/verify-public-artifact.mjs",
     "start": "next start",
     "lint": "next lint"
   },

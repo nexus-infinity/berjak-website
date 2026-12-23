@@ -9,6 +9,7 @@ out/
 # Next.js
 .next/
 .vercel/
+.burj-public-build/
 
 # Environment variables
 .env
