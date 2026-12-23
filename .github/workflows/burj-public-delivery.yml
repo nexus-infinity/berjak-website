@@ -1,0 +1,97 @@
+name: Burj public delivery
+
+on:
+  pull_request:
+    paths:
+      - "app/**"
+      - "components/approach-section.tsx"
+      - "components/burj-monolith.tsx"
+      - "components/contact-section.tsx"
+      - "components/evidence-section.tsx"
+      - "components/footer.tsx"
+      - "components/geometric-nav.tsx"
+      - "components/header.tsx"
+      - "components/heritage-section.tsx"
+      - "components/hero-section.tsx"
+      - "lib/utils.ts"
+      - "config/burj-public.json"
+      - "config/next.config.public.mjs"
+      - "scripts/build-public.mjs"
+      - "scripts/verify-public-artifact.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/burj-public-delivery.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "components/approach-section.tsx"
+      - "components/burj-monolith.tsx"
+      - "components/contact-section.tsx"
+      - "components/evidence-section.tsx"
+      - "components/footer.tsx"
+      - "components/geometric-nav.tsx"
+      - "components/header.tsx"
+      - "components/heritage-section.tsx"
+      - "components/hero-section.tsx"
+      - "lib/utils.ts"
+      - "config/burj-public.json"
+      - "config/next.config.public.mjs"
+      - "scripts/build-public.mjs"
+      - "scripts/verify-public-artifact.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/burj-public-delivery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: burj-public-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-public:
+    name: Build and verify public artifact
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # The repository currently has a pre-existing package.json/lockfile
+      # reconciliation in flight. Do not execute postinstall against the
+      # public-only build workspace: Prisma and server integrations are not
+      # part of this artifact.
+      - name: Install public build dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund --package-lock=false
+
+      - name: Build the formal public boundary
+        run: npm run build:public
+
+      - name: Verify route and artifact boundary
+        run: npm run verify:public
+
+      - name: Upload immutable public artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: burj-public-${{ github.sha }}
+          path: out
+          if-no-files-found: error
+          retention-days: 30
+
+      # Deliberate stop condition:
+      # no SSH, cPanel, DNS, mail, provider, or production deployment occurs
+      # in this first workflow. A later staging adapter must be separately
+      # authorized and must consume this immutable artifact.
